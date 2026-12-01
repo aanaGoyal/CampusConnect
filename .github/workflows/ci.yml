@@ -1,3 +1,4 @@
+
 name: CI
 
 on:
@@ -8,6 +9,10 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: campusconnect_api
 
     services:
       postgres:
@@ -30,16 +35,22 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: campusconnect_api/package-lock.json
+
       - run: npm ci
+
       - name: Create tables and sample data
         run: |
           node db/run.js db/schema.sql
           node db/run.js db/seed.sql
+
       - name: Run tests
         run: npm test
+
       - name: Check that the Docker image builds
         run: docker build -t campus-api .
