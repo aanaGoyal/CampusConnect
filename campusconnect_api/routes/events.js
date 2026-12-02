@@ -31,20 +31,55 @@ async function findEvent(id) {
 }
 
 // GET /events  (public)  optional filters: ?category=Tech&q=web
+// GET /events (public) optional filters: ?category=Tech&q=web&page=1&limit=2
 router.get('/', async (req, res) => {
   const { category, q } = req.query;
+
+  // 1. Read pagination parameters
+  const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
+  const limit = Math.min(100, Math.max(1, Number.parseInt(req.query.limit, 10) || 10));
+
+  // 2. Calculate how many records to skip
+  const offset = (page - 1) * limit;
+
+  // 3. Build filters
   const conditions = [];
   const values = [];
+
   if (category) {
     values.push(category);
     conditions.push(`e.category = $${values.length}`);
   }
+
   if (q) {
     values.push(`%${q}%`);
     conditions.push(`e.title ILIKE $${values.length}`);
   }
-  const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
-  const result = await pool.query(`${SELECT_EVENTS} ${where} GROUP BY e.id ORDER BY e.id`, values);
+
+  const where = conditions.length
+    ? `WHERE ${conditions.join(' AND ')}`
+    : '';
+
+  // 4. Fetch only the requested page
+  const result = await pool.query(
+    `${SELECT_EVENTS}
+     ${where}
+     GROUP BY e.id
+     ORDER BY e.id
+     LIMIT $${values.length + 1}
+     OFFSET $${values.length + 2}`,
+    [...values, limit, offset]
+  );
+
+  // 5. Count all matching events (without LIMIT/OFFSET)
+  const countResult = await pool.query(
+    `SELECT COUNT(*)::int AS total FROM events e ${where}`,
+    values
+  );
+
+  // 6. Send total count through response header
+  res.set('X-Total-Count', String(countResult.rows[0].total));
+
   res.json(result.rows);
 });
 
@@ -56,17 +91,25 @@ router.get('/:id', parseId, async (req, res) => {
 });
 
 // POST /events  (admin only)
-router.post('/', requireAuth, requireRole('admin'), validateEvent, async (req, res) => {
-  const { title, club, category, date, seats } = req.body;
-  const inserted = await pool.query(
-    `INSERT INTO events (title, club, category, event_date, seats)
-     VALUES ($1, $2, $3, $4, $5)
-     RETURNING id`,
-    [title.trim(), club.trim(), category, date, Number(seats)]
-  );
-  const created = await findEvent(inserted.rows[0].id);
-  res.status(201).json(created);
-});
+router.post(
+  '/',
+  requireAuth,
+  requireRole('admin'),
+  validateEvent,
+  async (req, res) => {
+    const { title, club, category, date, seats } = req.body;
+
+    const inserted = await pool.query(
+      `INSERT INTO events (title, club, category, event_date, seats)
+       VALUES ($1, $2, $3, $4, $5)
+       RETURNING id`,
+      [title.trim(), club.trim(), category, date, Number(seats)]
+    );
+
+    const created = await findEvent(inserted.rows[0].id);
+    res.status(201).json(created);
+  }
+);
 
 // PUT /events/:id  (admin only)
 router.put('/:id', requireAuth, requireRole('admin'), parseId, validateEvent, async (req, res) => {
