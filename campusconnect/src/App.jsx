@@ -3,7 +3,7 @@ import { Routes, Route, Link } from 'react-router-dom';
 import Home from './pages/Home';
 import ProtectedRoute from './components/ProtectedRoute';
 import { useAuth } from './AuthContext';
-import predict from './pages/Predict';
+import Predict from './pages/Predict';
 
 // These pages are downloaded only when the user visits them
 const EventDetails = lazy(() => import('./pages/EventDetails'));
