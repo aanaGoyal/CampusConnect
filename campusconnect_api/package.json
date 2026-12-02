@@ -2,13 +2,15 @@
   "name": "campusconnect_api",
   "version": "1.0.0",
   "type": "module",
-  "scripts": {
-    "dev": "node --watch --env-file=.env server.js",
-    "start": "node server.js",
-    "db:setup": "node --env-file=.env db/run.js db/schema.sql",
-    "db:seed": "node --env-file=.env db/run.js db/seed.sql",
-    "sql": "node --env-file=.env db/run.js"
-  },
+  
+"scripts": {
+  "dev": "node --watch --env-file=.env server.js",
+  "start": "node server.js",
+  "db:setup": "node --env-file=.env db/run.js db/schema.sql",
+  "db:seed": "node --env-file=.env db/run.js db/seed.sql",
+  "sql": "node --env-file=.env db/run.js",
+  "test": "vitest run"
+},
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",

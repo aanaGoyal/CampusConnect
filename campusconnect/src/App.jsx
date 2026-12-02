@@ -6,6 +6,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import ProtectedRoute from './components/ProtectedRoute';
 import { useAuth } from './AuthContext';
+import Predict from './pages/Predict';
 
 export default function App() {
   const { user, logout } = useAuth();
@@ -14,6 +15,7 @@ export default function App() {
     <>
       <nav className='nav'>
         <Link to='/'>Home</Link>
+        <Link to='/predict'>Placement Predictor</Link>
         {user && user.role === 'admin' && <Link to='/create'>Create Event</Link>}
         <span className='spacer' />
         {user ? (
@@ -42,6 +44,7 @@ export default function App() {
         <Route path='/login' element={<Login />} />
         <Route path='/register' element={<Register />} />
         <Route path='*' element={<main className='container'><p>Page not found</p></main>} />
+        <Route path='/predict' element={<Predict />} />
       </Routes>
     </>
   );
