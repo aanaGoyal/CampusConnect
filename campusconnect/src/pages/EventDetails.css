@@ -1,0 +1,358 @@
+.cc-details-page {
+  min-height: 100vh;
+  padding: 45px 20px 60px;
+  background: #f3f8f2;
+  color: #203e32;
+}
+
+.cc-details-container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.cc-details-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 22px;
+  color: #398565;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cc-details-back:hover {
+  color: #174b38;
+}
+
+.cc-details-back span {
+  font-size: 20px;
+}
+
+.cc-details-card {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e1ebe2;
+  border-radius: 22px;
+  box-shadow: 0 15px 45px rgba(23, 75, 56, 0.08);
+}
+
+.cc-details-banner {
+  min-height: 155px;
+  padding: 30px 38px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(120deg, #174b38, #398565);
+  color: white;
+}
+
+.cc-details-banner-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  position: relative;
+  z-index: 1;
+}
+
+.cc-details-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #d9eee1;
+}
+
+.cc-details-category {
+  padding: 7px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.13);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cc-details-decoration {
+  position: absolute;
+  right: 55px;
+  top: -45px;
+  color: rgba(255, 255, 255, 0.13);
+  font-size: 190px;
+  line-height: 1;
+}
+
+.cc-details-content {
+  padding: 38px;
+}
+
+.cc-details-content h1 {
+  margin: 0 0 10px;
+  color: #174b38;
+  font-size: clamp(27px, 5vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.cc-details-organiser {
+  margin: 0;
+  color: #819087;
+  font-size: 15px;
+}
+
+.cc-details-organiser strong {
+  color: #398565;
+}
+
+.cc-details-divider {
+  height: 1px;
+  margin: 30px 0;
+  background: #e8f0e8;
+}
+
+.cc-details-content h2 {
+  margin: 0 0 22px;
+  color: #174b38;
+  font-size: 20px;
+}
+
+.cc-details-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.cc-details-info-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  border: 1px solid #e5eee5;
+  border-radius: 13px;
+  background: #fbfdfb;
+}
+
+.cc-details-info-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #e8f4e9;
+  font-size: 20px;
+}
+
+.cc-details-info-item div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.cc-details-info-item span {
+  color: #819087;
+  font-size: 12px;
+}
+
+.cc-details-info-item strong {
+  color: #315543;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.cc-details-capacity {
+  margin-top: 27px;
+  padding: 21px;
+  border-radius: 14px;
+  background: #f3f8f2;
+}
+
+.cc-details-capacity-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+  color: #315543;
+  font-size: 14px;
+}
+
+.cc-details-capacity-heading span {
+  color: #398565;
+  font-weight: 700;
+}
+
+.cc-details-progress {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #dce9dd;
+}
+
+.cc-details-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #398565, #83b957);
+  transition: width 0.3s ease;
+}
+
+.cc-details-capacity p {
+  margin: 11px 0 0;
+  color: #819087;
+  font-size: 12px;
+}
+
+.cc-details-admin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 28px;
+  padding: 20px;
+  border: 1px solid #f0dddd;
+  border-radius: 13px;
+  background: #fffafa;
+}
+
+.cc-details-admin strong {
+  color: #315543;
+  font-size: 14px;
+}
+
+.cc-details-admin p {
+  margin: 5px 0 0;
+  color: #819087;
+  font-size: 12px;
+}
+
+.cc-details-delete {
+  flex-shrink: 0;
+  padding: 11px 19px;
+  border: none;
+  border-radius: 9px;
+  background: #b94343;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cc-details-delete:hover:not(:disabled) {
+  background: #963232;
+}
+
+.cc-details-delete:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cc-details-inline-error {
+  margin: 20px 0 0;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: #fff4f4;
+  color: #b83b3b;
+  font-size: 13px;
+}
+
+.cc-details-footer {
+  margin-top: 25px;
+  text-align: center;
+  color: #91a095;
+  font-size: 12px;
+}
+
+.cc-details-message {
+  max-width: 500px;
+  margin: 100px auto;
+  padding: 40px 25px;
+  text-align: center;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 12px 35px rgba(23, 75, 56, 0.07);
+}
+
+.cc-details-message p {
+  color: #819087;
+}
+
+.cc-details-loader {
+  width: 35px;
+  height: 35px;
+  margin: 0 auto 18px;
+  border: 4px solid #e1ebe2;
+  border-top-color: #398565;
+  border-radius: 50%;
+  animation: cc-details-spin 0.8s linear infinite;
+}
+
+@keyframes cc-details-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cc-details-error > span {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff0f0;
+  color: #b94343;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.cc-details-error h2 {
+  color: #174b38;
+}
+
+.cc-details-back-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 11px 20px;
+  border-radius: 9px;
+  background: #174b38;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .cc-details-page {
+    padding: 30px 14px 45px;
+  }
+
+  .cc-details-banner {
+    min-height: 130px;
+    padding: 25px;
+  }
+
+  .cc-details-decoration {
+    right: 15px;
+    font-size: 140px;
+  }
+
+  .cc-details-content {
+    padding: 25px 20px;
+  }
+
+  .cc-details-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cc-details-admin {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .cc-details-delete {
+    width: 100%;
+  }
+}
