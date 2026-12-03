@@ -126,15 +126,6 @@ export default function Predict() {
           <div className="cc-hero-number">02 / PREDICT</div>
         </section>
 
-        {/* NOTICE */}
-        <div className="pr-notice">
-          <span>!</span>
-          <p>
-            Demo only. The model is trained on made-up data. Never use a model
-            like this to make real decisions about people.
-          </p>
-        </div>
-
         {/* FORM + RESULT */}
         <section className="pr-grid">
           <form className="pr-card" onSubmit={handleSubmit}>
