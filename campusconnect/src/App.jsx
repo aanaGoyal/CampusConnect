@@ -18,6 +18,7 @@ export default function App() {
     <>
       <nav className='nav'>
         <Link to='/'>Home</Link>
+        <Link to='/predict'>Placement Predictor</Link>
         {user && user.role === 'admin' && <Link to='/create'>Create Event</Link>}
         <span className='spacer' />
         {user ? (
@@ -44,7 +45,7 @@ export default function App() {
               </ProtectedRoute>
             }
           />
-          
+
           <Route path='/login' element={<Login />} />
           <Route path='/register' element={<Register />} />
           <Route path='/predict' element={<Predict />} />
@@ -54,4 +55,3 @@ export default function App() {
     </>
   );
 }
-

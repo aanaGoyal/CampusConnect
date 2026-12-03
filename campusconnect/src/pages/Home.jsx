@@ -10,6 +10,7 @@ import { useAuth } from '../AuthContext';
 import EventCard from '../components/EventCard';
 import './Home.css';
 
+
 const categories = ['All', 'Tech', 'Cultural', 'Sports'];
 
 export default function Home() {
