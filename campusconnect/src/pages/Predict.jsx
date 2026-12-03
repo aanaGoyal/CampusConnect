@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './Home.css';
 import './Predict.css';
 
@@ -23,12 +23,34 @@ function readError(data) {
   return data.detail || 'Something went wrong';
 }
 
+// Retries when the server is still waking up (network error or 502/503/504)
+async function fetchWithRetry(url, options, tries = 5) {
+  for (let i = 0; i < tries; i++) {
+    try {
+      const res = await fetch(url, options);
+      if ([502, 503, 504].includes(res.status) && i < tries - 1) {
+        await new Promise((r) => setTimeout(r, 8000));
+        continue;
+      }
+      return res;
+    } catch (err) {
+      if (i === tries - 1) throw err;
+      await new Promise((r) => setTimeout(r, 8000));
+    }
+  }
+}
+
 export default function Predict() {
   const [form, setForm] = useState(emptyForm);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [slow, setSlow] = useState(false);
+
+  // Wake up the ML server as soon as this page opens
+  useEffect(() => {
+    fetch(`${ML_URL}/docs`).catch(() => {});
+  }, []);
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -48,7 +70,7 @@ export default function Predict() {
     const slowTimer = setTimeout(() => setSlow(true), 4000);
 
     try {
-      const res = await fetch(`${ML_URL}/predict`, {
+      const res = await fetchWithRetry(`${ML_URL}/predict`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -104,6 +126,14 @@ export default function Predict() {
           <div className="cc-hero-number">02 / PREDICT</div>
         </section>
 
+        {/* NOTICE */}
+        <div className="pr-notice">
+          <span>!</span>
+          <p>
+            Demo only. The model is trained on made-up data. Never use a model
+            like this to make real decisions about people.
+          </p>
+        </div>
 
         {/* FORM + RESULT */}
         <section className="pr-grid">

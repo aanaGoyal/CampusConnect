@@ -1,8 +1,10 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
 import Home from './pages/Home';
 import ProtectedRoute from './components/ProtectedRoute';
 import { useAuth } from './AuthContext';
+
+const ML_URL = import.meta.env.VITE_ML_URL || 'http://localhost:8000';
 
 // These pages are downloaded only when the user visits them
 const EventDetails = lazy(() => import('./pages/EventDetails'));
@@ -13,6 +15,11 @@ const Predict = lazy(() => import('./pages/Predict'));
 
 export default function App() {
   const { user, logout } = useAuth();
+
+  // Wake up the ML server as soon as the site opens (free hosting sleeps when idle)
+  useEffect(() => {
+    fetch(`${ML_URL}/docs`).catch(() => {});
+  }, []);
 
   return (
     <>
