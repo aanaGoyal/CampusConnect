@@ -24,9 +24,12 @@ SHADOW_VERSION = os.getenv('SHADOW_VERSION', '')     # optional: model that is o
 LOG_TARGET = os.getenv('PREDICTION_LOG', 'predictions.jsonl')   # a file name, or the word stdout
 LOG_TO_STDOUT = LOG_TARGET.lower() == 'stdout'
 LOG_FILE = Path(LOG_TARGET)
-DEFAULT_ORIGINS = 'http://localhost:5173,http://localhost:8080'
-CORS_ORIGINS = [o.strip() for o in os.getenv('CORS_ORIGINS', DEFAULT_ORIGINS).split(',')]
-
+DEFAULT_ORIGINS = (
+    'http://localhost:5173,'
+    'http://localhost:8080,'
+    'https://campusconnect-frontend-aanagoyal.onrender.com'
+)
+CORS_ORIGINS = [o.strip().rstrip('/') for o in os.getenv('CORS_ORIGINS', DEFAULT_ORIGINS).split(',')]
 
 state = {}                      # holds the loaded models
 log_lock = threading.Lock()     # so two requests never write to the log at the same time
@@ -62,11 +65,10 @@ app = FastAPI(title='CampusConnect Placement Predictor', version='1.0', lifespan
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "https://campusconnect-frontend-aanagoyal.onrender.com/"],
+    allow_origins=CORS_ORIGINS,
     allow_methods=['GET', 'POST'],
     allow_headers=['*'],
 )
-
 
 
 
