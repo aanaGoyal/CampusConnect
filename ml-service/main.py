@@ -62,7 +62,7 @@ app = FastAPI(title='CampusConnect Placement Predictor', version='1.0', lifespan
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=CORS_ORIGINS,
+    allow_origins=["http://localhost:5173", "https://campusconnect-frontend-aanagoyal.onrender.com/"],
     allow_methods=['GET', 'POST'],
     allow_headers=['*'],
 )
