@@ -1,9 +1,17 @@
 import { useState } from 'react';
+import './Home.css';
 import './Predict.css';
 
 const ML_URL = import.meta.env.VITE_ML_URL || 'http://localhost:8000';
 
 const emptyForm = { cgpa: '8.2', internships: '2', projects: '4', coding_score: '75' };
+
+const fields = [
+  { name: 'cgpa', label: 'CGPA', hint: '0 to 10', step: '0.1' },
+  { name: 'internships', label: 'Internships', hint: 'Whole number' },
+  { name: 'projects', label: 'Projects', hint: 'Whole number' },
+  { name: 'coding_score', label: 'Coding score', hint: '0 to 100' },
+];
 
 // FastAPI sends validation errors as { detail: [ { loc: ['body', 'cgpa'], msg: '...' } ] }
 function readError(data) {
@@ -69,75 +77,115 @@ export default function Predict() {
   const percent = result ? Math.round(result.placed_probability * 100) : 0;
 
   return (
-    <main className='pr-page'>
-      <div className='pr-container'>
-        <h1>Placement Predictor</h1>
-        <p className='pr-muted'>
-          Demo only. The model is trained on made-up data. Never use a model like
-          this to make real decisions about people.
-        </p>
+    <main className="cc-page">
+      <div className="cc-container">
 
-        <form className='pr-form' onSubmit={handleSubmit}>
-          <label>
-            CGPA (0 to 10)
-            <input
-              type='number'
-              step='0.1'
-              name='cgpa'
-              value={form.cgpa}
-              onChange={handleChange}
-            />
-          </label>
-          <label>
-            Internships (whole number)
-            <input
-              type='number'
-              name='internships'
-              value={form.internships}
-              onChange={handleChange}
-            />
-          </label>
-          <label>
-            Projects (whole number)
-            <input
-              type='number'
-              name='projects'
-              value={form.projects}
-              onChange={handleChange}
-            />
-          </label>
-          <label>
-            Coding score (0 to 100)
-            <input
-              type='number'
-              name='coding_score'
-              value={form.coding_score}
-              onChange={handleChange}
-            />
-          </label>
-          <button type='submit' disabled={loading}>
-            {loading ? 'Predicting...' : 'Predict'}
-          </button>
-        </form>
+        {/* HEADER */}
+        <section className="cc-hero pr-hero">
+          <div className="cc-hero-content">
+            <span className="cc-overline">✳ PLAN AHEAD</span>
+            <h1>
+              Placement
+              <br />
+              <span>Predictor.</span>
+            </h1>
+            <p>
+              Enter your academic profile and see an estimated placement
+              chance in seconds.
+            </p>
+          </div>
 
-        {loading && slow && (
-          <p className='pr-muted'>
-            Waking up the server (free hosting sleeps when idle). This can take
-            up to a minute...
+          <div className="cc-hero-art" aria-hidden="true">
+            <div className="cc-art-circle cc-art-one" />
+            <div className="cc-art-circle cc-art-two" />
+            <div className="cc-art-star">✳</div>
+          </div>
+
+          <div className="cc-hero-number">02 / PREDICT</div>
+        </section>
+
+        {/* NOTICE */}
+        <div className="pr-notice">
+          <span>!</span>
+          <p>
+            Demo only. The model is trained on made-up data. Never use a model
+            like this to make real decisions about people.
           </p>
-        )}
+        </div>
 
-        {error && <p role='alert' className='pr-error'>{error}</p>}
+        {/* FORM + RESULT */}
+        <section className="pr-grid">
+          <form className="pr-card" onSubmit={handleSubmit}>
+            <span className="cc-section-label">YOUR PROFILE</span>
+            <h2>Tell us about you<span>.</span></h2>
 
-        {result && (
-          <article className='pr-result'>
-            <h2>{percent}% chance: {result.label}</h2>
-            <div className='pr-bar'>
-              <div className='pr-bar-fill' style={{ width: `${percent}%` }} />
+            <div className="pr-fields">
+              {fields.map((f) => (
+                <label className="pr-field" key={f.name}>
+                  <span className="pr-field-top">
+                    <strong>{f.label}</strong>
+                    <small>{f.hint}</small>
+                  </span>
+                  <input
+                    type="number"
+                    step={f.step}
+                    name={f.name}
+                    value={form[f.name]}
+                    onChange={handleChange}
+                  />
+                </label>
+              ))}
             </div>
-            <p className='pr-muted'>Answered by model {result.model_version}</p>
-          </article>
-        )}
+
+            <button type="submit" className="pr-submit" disabled={loading}>
+              {loading ? 'Predicting...' : 'Predict'}
+              {!loading && <span>↗</span>}
+            </button>
+
+            {loading && slow && (
+              <p className="pr-hint">
+                Waking up the server (free hosting sleeps when idle). This can
+                take up to a minute...
+              </p>
+            )}
+
+            {error && (
+              <p role="alert" className="pr-error">
+                {error}
+              </p>
+            )}
+          </form>
+
+          <aside className={result ? 'pr-card pr-result' : 'pr-card pr-result pr-result-empty'}>
+            <span className="cc-section-label">YOUR RESULT</span>
+
+            {result ? (
+              <>
+                <div className="pr-percent">{percent}<small>%</small></div>
+                <h3>{result.label}</h3>
+                <div className="pr-bar">
+                  <div className="pr-bar-fill" style={{ width: `${percent}%` }} />
+                </div>
+                <p className="pr-meta">Answered by model {result.model_version}</p>
+              </>
+            ) : (
+              <div className="pr-placeholder">
+                <span>⌕</span>
+                <h3>No prediction yet</h3>
+                <p>Fill in your details and press Predict to see your result.</p>
+              </div>
+            )}
+          </aside>
+        </section>
+
+        {/* FOOTER */}
+        <footer className="cc-footer">
+          <div className="cc-footer-brand">
+            <span>✳</span> CampusConnect
+          </div>
+          <p>Discover. Participate. Connect.</p>
+        </footer>
+
       </div>
     </main>
   );
